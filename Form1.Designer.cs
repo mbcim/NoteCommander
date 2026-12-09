@@ -131,6 +131,7 @@ partial class Form1
         buttonDeleteNote.TabIndex = 7;
         buttonDeleteNote.Text = "Notiz löschen";
         buttonDeleteNote.UseVisualStyleBackColor = true;
+        buttonDeleteNote.Click += buttonDeleteNote_Click;
         // 
         // buttonAddNote
         // 

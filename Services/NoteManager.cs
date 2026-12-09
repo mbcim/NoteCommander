@@ -26,6 +26,6 @@ public class NoteManager
 
     public void Delete(INote note)
     {
-        //TODO: implement method
+        _notesList.Remove(note);
     }
 }

@@ -2,6 +2,7 @@ using Services;
 using System.Windows.Forms;
 using Microsoft.VisualBasic;
 using Models;
+using Models.Interfaces;
 
 public partial class Form1 : Form
 {
@@ -51,6 +52,27 @@ public partial class Form1 : Form
             _noteManager.AddNote(new Note { Title = title, Content = "" });            
             checkBoxTodos.Checked = false;
             enableTodoControls(false);
+        }
+    }
+
+    private void buttonDeleteNote_Click(object sender, EventArgs e)
+    {
+        if (listBoxNotes.SelectedItem == null)
+        {
+            MessageBox.Show("Bitte wählen Sie eine Notiz zum Löschen aus.", "Keine Notiz ausgewählt", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            return;
+        }
+
+        INote selectedNote = (INote)listBoxNotes.SelectedItem;
+        DialogResult answer = MessageBox.Show(
+            "Möchten Sie die Notiz \"" + selectedNote.Title + "\" löschen?",
+            "Notiz löschen",
+            MessageBoxButtons.YesNo,
+            MessageBoxIcon.Question);
+
+        if (answer == DialogResult.Yes)
+        {
+            _noteManager.Delete(selectedNote);
         }
     }
 }
